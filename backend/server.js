@@ -16,13 +16,15 @@ const MONGO_URI =
   process.env.MONGO_URI ||
   'mongodb://delta_admin:DeltaStrongPass%239824@127.0.0.1:27018/docker?authSource=admin&directConnection=true';
 
-// Mongoose Connection Configuration
-mongoose
-  .connect(MONGO_URI, {
-    serverSelectionTimeoutMS: 5000, // Timeout after 5s if container is unreachable instead of hanging
-  })
-  .then(() => console.log('✅ Connected to MongoDB successfully'))
-  .catch((err) => console.error('❌ MongoDB connection error:', err.message));
+// Mongoose Connection Configuration (Skip in test environment)
+if (process.env.NODE_ENV !== 'test') {
+  mongoose
+    .connect(MONGO_URI, {
+      serverSelectionTimeoutMS: 5000,
+    })
+    .then(() => console.log('✅ Connected to MongoDB successfully'))
+    .catch((err) => console.error('❌ MongoDB connection error:', err.message));
+}
 
 // Todo Schema & Model with ID mapping for frontend compatibility
 const todoSchema = new mongoose.Schema(
