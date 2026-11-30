@@ -1,9 +1,10 @@
 /* ══════════════════════════════════════════════
    TodoFlow — Frontend JavaScript
-   Talks to the Express REST API on :5000
+   Talks to the Express REST API on Render
    ══════════════════════════════════════════════ */
 
-const API = 'http://localhost:5000/api';
+const API = 'https://docker-mern-todo.onrender.com/api';
+// Local Docker backend fallback: 'http://localhost:5000/api'
 
 // ── State ────────────────────────────────────────
 let todos       = [];
