@@ -1,22 +1,21 @@
-# Production Dockerfile for Render Cloud
+# Self-contained Production Dockerfile for Render
 FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy backend package files
+# Copy package files from backend directory
 COPY backend/package*.json ./
 
-# Install only production dependencies
+# Install dependencies
 RUN npm install --omit=dev
 
-# Copy backend server code
+# Copy server code from backend directory
 COPY backend/server.js ./
 
-# Set environment
+# Set Environment
 ENV NODE_ENV=production
 ENV PORT=5000
 
-# Non-root user
 USER node
 
 EXPOSE 5000
