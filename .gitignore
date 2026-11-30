@@ -1,0 +1,14 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+
+# Environment variables (Sensitive passwords)
+.env
+.env.local
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Diagnostic files
+backend/diagnose-db.js

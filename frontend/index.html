@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoFlow — Stay on Track</title>
+  <meta name="description" content="A beautiful, minimal todo app powered by a Node.js REST API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-wrapper">
+    <!-- ── Header ── -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">TodoFlow</span>
+      </div>
+      <div class="api-status" id="apiStatus">
+        <span class="status-dot"></span>
+        <span class="status-label">Connecting…</span>
+      </div>
+    </header>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <h1 class="hero-title">Stay on track,<br /><span class="gradient-text">every single day.</span></h1>
+      <p class="hero-sub">Your tasks, beautifully organised. Powered by a live REST API.</p>
+    </section>
+
+    <!-- ── Stats Bar ── -->
+    <div class="stats-bar glass-card">
+      <div class="stat">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="statDone">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="statPending">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    </div>
+
+    <!-- ── Input ── -->
+    <div class="input-card glass-card">
+      <div class="input-wrapper">
+        <span class="input-icon">+</span>
+        <input
+          type="text"
+          id="todoInput"
+          class="todo-input"
+          placeholder="What needs to be done today?"
+          autocomplete="off"
+          maxlength="120"
+        />
+        <button id="addBtn" class="add-btn" aria-label="Add todo">
+          <span>Add</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Filter Tabs ── -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all" id="filterAll">All</button>
+      <button class="filter-tab" data-filter="pending" id="filterPending">Pending</button>
+      <button class="filter-tab" data-filter="completed" id="filterCompleted">Completed</button>
+      <button class="clear-btn" id="clearBtn" title="Clear all completed todos">🗑 Clear done</button>
+    </div>
+
+    <!-- ── Todo List ── -->
+    <main class="todo-list-container" id="todoList" aria-live="polite">
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <p>Loading your todos…</p>
+      </div>
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🎉</div>
+        <p>Nothing here! Add your first task above.</p>
+      </div>
+    </main>
+
+    <!-- ── Toast ── -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ── Footer ── -->
+    <footer class="app-footer">
+      Built with <span class="heart">♥</span> · Express API on <code>:5000</code>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

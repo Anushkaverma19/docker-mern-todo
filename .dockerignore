@@ -1,0 +1,8 @@
+**/node_modules
+**/.env
+**/.env.local
+**/.git
+**/.gitignore
+**/.DS_Store
+**/*.log
+backend/diagnose-db.js

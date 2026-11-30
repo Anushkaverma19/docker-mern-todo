@@ -1,0 +1,74 @@
+services:
+  # ── 1. MongoDB Database Service ────────────────────────
+  mongodb:
+    image: mongo:latest
+    container_name: todo-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: delta_admin
+      MONGO_INITDB_ROOT_PASSWORD: DeltaStrongPass#9824
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - todo-network
+
+  # ── 2. Mongo-Express (Web GUI Dashboard for MongoDB) ──
+  mongo-express:
+    image: mongo-express:latest
+    container_name: todo-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081" # Open http://localhost:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://delta_admin:DeltaStrongPass%239824@mongodb:27017/admin?authSource=admin
+      ME_CONFIG_BASICAUTH: "false"
+    depends_on:
+      - mongodb
+    networks:
+      - todo-network
+
+  # ── 3. Express Backend API Service ─────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ${DOCKER_USERNAME:-local}/todoflow-backend:latest
+    container_name: todo-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://delta_admin:DeltaStrongPass%239824@mongodb:27017/docker?authSource=admin
+    depends_on:
+      - mongodb
+    networks:
+      - todo-network
+
+  # ── 4. Frontend Web Client (Node.js Serve) ────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: ${DOCKER_USERNAME:-local}/todoflow-frontend:latest
+    container_name: todo-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+    networks:
+      - todo-network
+
+# ── Persistent Storage Volumes ───────────────────────────
+volumes:
+  mongo_data:
+    name: todo_mongo_data
+
+# ── Isolated Bridge Network ──────────────────────────────
+networks:
+  todo-network:
+    name: todo-network
+    driver: bridge
