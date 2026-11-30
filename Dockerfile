@@ -1,21 +1,23 @@
-# Self-contained Production Dockerfile for Render
+# Root Dockerfile for Render (Root Directory must be EMPTY in Render settings)
+# Build context = repo root, so we reference backend/ subdirectory
 FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy package files from backend directory
+# Copy package files from backend/
 COPY backend/package*.json ./
 
-# Install dependencies
+# Install production dependencies only
 RUN npm install --omit=dev
 
-# Copy server code from backend directory
+# Copy application code from backend/
 COPY backend/server.js ./
 
-# Set Environment
+# Environment
 ENV NODE_ENV=production
 ENV PORT=5000
 
+# Non-root user for security
 USER node
 
 EXPOSE 5000
